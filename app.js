@@ -521,6 +521,15 @@
   }
 
   // ---------- wiring ----------
+  function setScrollMargins() {
+    var bar = document.querySelector('.topbar');
+    var h = (bar ? bar.offsetHeight : 120) + 10;
+    ['pickerCard', 'scriptCard'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.scrollMarginTop = h + 'px';
+    });
+  }
+
   function init() {
     buildTranscript();
     buildGrid();
@@ -620,6 +629,9 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !$('exportSheet').hidden) closeSheet();
     });
+
+    setScrollMargins();
+    window.addEventListener('resize', setScrollMargins);
 
     $('btnReset').addEventListener('click', function () {
       if (!Object.keys(state.map).length) { toast('كله فاضي أصلاً'); return; }
