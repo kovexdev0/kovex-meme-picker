@@ -277,10 +277,10 @@ body.show-nums .word .idx{display:inline}
   border-top:1px solid var(--line);
   backdrop-filter:blur(10px);
 }
-.selinfo{font-size:13px;font-weight:700;min-width:0}
+.selinfo{font-size:13px;font-weight:700;min-width:0;flex:1 1 auto}
 .selinfo .range{color:var(--accent);direction:ltr;display:inline-block}
-.selinfo .what{color:var(--muted);font-weight:400;font-size:12px;display:block}
-.selbtns{display:flex;gap:6px;flex-wrap:wrap}
+.selinfo .what{color:var(--muted);font-weight:400;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selbtns{display:flex;gap:6px;flex-wrap:wrap;flex:0 0 auto}
 
 /* ---------- export sheet ---------- */
 .sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
