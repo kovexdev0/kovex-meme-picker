@@ -17,9 +17,9 @@
 - `index.html` — الصفحة.
 - `styles.css` — التصميم (غامق، عربي RTL، موبايل الأول).
 - `app.js` — المنطق: التحديد، الفلترة، الحفظ، التصدير.
-- `data.js` — النص بالكلمات (93 كلمة، 13 سطر) + بيانات 548 ميم من `manifest.json`.
+- `data.js` — النص بالكلمات (96 كلمة، 14 سطر) + بيانات 548 ميم من `manifest.json`.
 - `thumbs/` — الصور المصغرة `mXXX.jpg`.
-- `manifest.json` — الأصل اللي منه اتبنى `data.js`.
+- `transcript_approved.json` + `manifest.json` — الأصل اللي منه اتبنى `data.js`.
 
 ## ملاحظات
 
