@@ -544,7 +544,6 @@
       if (chip.id === 'chipMore') {
         var open = !state.expandedChips;
         state.expandedChips = open;
-        var hiddenChips = document.querySelectorAll('.chip[hidden]');
         // toggle every action chip except the first 14 and the "more" button
         var all = document.querySelectorAll('.chip');
         for (var i = 0; i < all.length; i++) {
