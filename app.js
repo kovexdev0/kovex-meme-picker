@@ -26,6 +26,14 @@
 
   function numOf(id) { return parseInt(String(id).slice(1), 10); }
 
+  // Arabic plural picker: 1 singular, 2 dual, 3-10 plural, 11+ singular
+  function ar(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return few;
+    return many;
+  }
+
   function hueFor(id) {
     var h = 0;
     for (var i = 0; i < id.length; i++) { h = (h * 31 + id.charCodeAt(i)) % 360; }
@@ -350,7 +358,7 @@
     save();
     state.sel = null;
     paint();
-    toast('اتحط ' + id + ' على ' + (count === 1 ? 'كلمة واحدة' : count + ' كلمات'));
+    toast('اتحط ' + id + ' على ' + (count === 1 ? 'كلمة واحدة' : count + ' ' + ar(count, '', 'كلمتين', 'كلمات', 'كلمة')));
     flashWord(r.lo);
   }
 
@@ -364,7 +372,7 @@
     save();
     state.sel = null;
     paint();
-    toast(n ? 'اتشال ' + n + ' ميم' : 'مفيش ميم في المدى ده');
+    toast(n ? 'اتشال ' + n + ' ' + ar(n, 'ميم', 'ميمين', 'ميمز', 'ميم') : 'مفيش ميم في المدى ده');
   }
 
   function flashWord(i) {
@@ -434,7 +442,9 @@
 
     var line = exportLine();
     $('exportLine').textContent = line;
-    $('sheetHint').textContent = rs.length + ' مقطع · ' + Object.keys(state.map).length + ' كلمة عليها ميم من ' + WORDS.length;
+    var wc = Object.keys(state.map).length;
+    $('sheetHint').textContent = rs.length + ' ' + ar(rs.length, 'مقطع', 'مقطعين', 'مقاطع', 'مقطع')
+      + ' · ' + wc + ' ' + ar(wc, 'كلمة', 'كلمتين', 'كلمات', 'كلمة') + ' عليها ميم من ' + WORDS.length;
 
     var list = $('sheetList');
     list.textContent = '';
