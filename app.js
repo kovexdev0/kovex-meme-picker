@@ -245,7 +245,6 @@
       c.className = 'chip';
       c.dataset.action = a;
       c.dataset.norm = norm(a);
-      if (idx >= 14) c.hidden = true;
       c.appendChild(document.createTextNode(a));
       var n = document.createElement('b');
       n.textContent = String(counts[a]);
