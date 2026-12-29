@@ -253,12 +253,6 @@
       box.appendChild(c);
     });
 
-    var more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'chip more';
-    more.id = 'chipMore';
-    more.textContent = 'كل الأفعال (' + list.length + ')';
-    box.appendChild(more);
   }
 
   function applyFilter() {
