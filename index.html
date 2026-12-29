@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>مختار الميمز</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="toprow">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">X</span>
+      <div class="brandtext">
+        <h1>مختار الميمز</h1>
+        <p class="sub">دوس كلمة، اختار ميم، وطلع الترتيب</p>
+      </div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="statMemes">0</b><span>ميمز مستخدمة</span></div>
+      <div class="stat"><b id="statWords">0</b><span>كلمة عليها ميم</span></div>
+    </div>
+  </div>
+  <div class="toprow actions">
+    <button type="button" id="btnExport" class="btn primary">طلع الترتيب</button>
+    <button type="button" id="btnReset" class="btn ghost">مسح الكل</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="card" id="scriptCard">
+    <div class="cardhead">
+      <h2>النص <span class="muted" id="scriptMeta"></span></h2>
+      <label class="toggle">
+        <input type="checkbox" id="numToggle">
+        <span>أرقام الكلمات</span>
+      </label>
+    </div>
+    <p class="hint">دوس على كلمة عشان تختارها، وبعدين كلمة تانية لو عايز مدى. بعد كده اختار الميم من تحت.</p>
+    <div class="transcript" id="transcript"></div>
+  </section>
+
+  <section class="card" id="pickerCard">
+    <div class="cardhead">
+      <h2>الميمز <span class="muted" id="memesCount"></span></h2>
+      <button type="button" class="btn ghost small" id="btnClearSel">إلغاء التحديد</button>
+    </div>
+
+    <div class="searchrow">
+      <input id="search" type="search" inputmode="search" autocomplete="off"
+             placeholder="دور بالرقم (m052 أو 52) أو بالفعل (يبص)">
+      <button type="button" class="btn ghost small" id="btnClearSearch" aria-label="مسح البحث">×</button>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="فلترة بالفعل"></div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="gridEmpty" hidden>مفيش ميم بالشكل ده.</div>
+  </section>
+
+</main>
+
+<div class="selbar" id="selbar" hidden>
+  <div class="selinfo" id="selinfo"></div>
+  <div class="selbtns">
+    <button type="button" class="btn danger small" id="btnRemove">شيل الميم</button>
+    <button type="button" class="btn ghost small" id="btnCancelSel">إلغاء</button>
+    <button type="button" class="btn ghost small" id="btnGoScript">↑ النص</button>
+  </div>
+</div>
+
+<div class="sheet" id="exportSheet" hidden>
+  <div class="sheetback" data-close="1"></div>
+  <div class="sheetpanel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheethead">
+      <h3 id="sheetTitle">الترتيب</h3>
+      <button type="button" class="btn ghost small" data-close="1" aria-label="قفل">×</button>
+    </div>
+    <p class="hint" id="sheetHint"></p>
+    <div class="exportline" id="exportLine" dir="ltr"></div>
+    <div class="sheetbtns">
+      <button type="button" class="btn primary" id="btnCopy">انسخ السطر</button>
+      <button type="button" class="btn ghost" id="btnDownload">نزّل JSON</button>
+    </div>
+    <div class="sheetlist" id="sheetList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
